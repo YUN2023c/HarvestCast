@@ -18,6 +18,7 @@
 ## 文档（原始 Markdown，便于整段引用）
 
 - [README（中文主文档）](https://raw.githubusercontent.com/YUN2023c/HarvestCast/main/README.md)：安装、方法论、模型与评价、FAQ
+- [README (English)](https://raw.githubusercontent.com/YUN2023c/HarvestCast/main/README.en.md)：overview, quick start, methodology, FAQ
 - [架构说明 ARCHITECTURE](https://raw.githubusercontent.com/YUN2023c/HarvestCast/main/docs/ARCHITECTURE.md)：四层结构、校验矩阵、forecast JSON 产物结构
 - [调研报告 RESEARCH](https://raw.githubusercontent.com/YUN2023c/HarvestCast/main/docs/RESEARCH.md)：10 个方向调研 + 开源项目协议核验
 - [数据来源与授权](https://raw.githubusercontent.com/YUN2023c/HarvestCast/main/docs/DATA_SOURCES.md)：行情/因子来源、质量陷阱、商用检查清单
