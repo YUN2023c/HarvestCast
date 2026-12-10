@@ -9,7 +9,20 @@
 
 # HarvestCast · 农产品中长期价格预测系统
 
-> 在**播种时点**回答一个问题：6–12 个月后的**收获季**，这个品种的价格大概落在哪个区间，涨的概率有多大。
+[中文](README.md) · [English](README.en.md)
+
+**要解决的问题**：判断收获季价格时，多数人只能拍一个数——说不清依据，事后也无法复盘，「今年秋天这个品种大概能卖多少钱」始终是个模糊问题。
+
+**HarvestCast** 把这个模糊问题变成可检查的概率区间（MIT 开源）：
+
+- **给区间，不给单点**：输入品种与当前时点，输出 6–12 个月后收获季的 80% 价格区间与涨跌概率
+- **三模型集成**：季节基准 + SARIMAX + 梯度提升树，按滚动回测误差自动加权，区间兼顾模型内波动与模型间分歧
+- **LLM 只抽取、不预测**：大模型负责把公开资料结构化成带来源与原文摘录的基本面因子，价格由可复现的数学模型给出
+- **结果先过体检**：九类经济学逻辑校验（价格带、区间宽度、概率边界、远月偏离、季节形状、情景单调、MASE、数据质量、样本长度），跑不赢朴素基准会明确告警
+- **22 个品种开箱可用**：谷物、油脂油料、软商品、生鲜；首次运行自动拉取真实行情，拉不到就报错退出，不编数据
+- **零运行时依赖**：Python ≥3.9 标准库实现，无数据库、无 GPU；Windows 双击 `start.bat` 即可跑起来
+
+> **HarvestCast** is an open-source (MIT) long-horizon agricultural commodity price forecasting system. It turns "what will this variety fetch at harvest next year?" into an 80% price range plus an up/down probability, using a seasonal-baseline + SARIMAX + gradient-boosting ensemble. 22 Chinese futures varieties, zero runtime dependencies, LLM for fundamentals extraction only.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-276B56.svg)](./LICENSE)
 [![Wiki](https://img.shields.io/badge/docs-Wiki-4E9C80.svg)](https://github.com/YUN2023c/HarvestCast/wiki)
@@ -17,10 +30,6 @@
 [![Runtime deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen.svg)](./requirements-optional.txt)
 [![Models](https://img.shields.io/badge/models-Seasonal%20%7C%20SARIMAX%20%7C%20GBM-4E9C80.svg)](#方法论)
 [![UI](https://img.shields.io/badge/UI-single--file%20HTML-000000.svg)](./web/index.html)
-
-**摘要**：**HarvestCast** 是一个开源（MIT）的**农产品中长期价格预测系统**：以公开期货行情与基本面因子为输入，用季节基准、SARIMAX、梯度提升树三模型集成，输出 22 个中国农产品期货品种 **6–12 个月后收获季**的价格区间与涨跌概率。运行时零第三方依赖，42 项单元测试，LLM 仅做信息抽取、绝不预测价格。
-
-> **HarvestCast** is an open-source (MIT) long-horizon agricultural commodity price forecasting system. It ensembles a seasonal baseline, SARIMAX and gradient-boosted trees to output probabilistic harvest-season price ranges (80% intervals, up/down probability) for 22 Chinese agricultural futures varieties, 6–12 months ahead. Zero runtime dependencies; 42 unit tests; the LLM only extracts fundamentals and never predicts prices.
 
 **关键词 / Keywords**：农产品价格预测 · 中长期价格区间 · 收获季定价 · 供需基本面 · 结构化抽取 · SARIMAX · LightGBM · 可解释量化 · agricultural commodity price forecasting · long-horizon forecast · supply-demand fundamentals · LLM structured extraction · seasonal baseline · probabilistic forecast
 
